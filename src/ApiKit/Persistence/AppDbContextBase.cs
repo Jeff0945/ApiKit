@@ -13,6 +13,7 @@ public abstract class AppDbContextBase(
         base.OnModelCreating(modelBuilder);
         modelBuilder.ApplyConfigurationsFromAssembly(GetType().Assembly);
         modelBuilder.ApplySoftDeleteQueryFilters();
+        modelBuilder.ApplySnakeCaseEnumConversions();
     }
 
     public override Task<int> SaveChangesAsync(

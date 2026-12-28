@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using System.Text.Json;
+using FluentValidation;
 using Microsoft.AspNetCore.Http;
 
 namespace ApiKit.Validation;
@@ -14,12 +15,20 @@ public sealed class ValidationFilter<TRequest>(IValidator<TRequest> validator) :
         if (request is null) return await next(context);
 
         var result = await validator.ValidateAsync(request, context.HttpContext.RequestAborted);
-        if (!result.IsValid)
-            return Results.ValidationProblem(
-                result.ToDictionary(),
-                statusCode: StatusCodes.Status422UnprocessableEntity,
-                title: "Validation failed.");
 
-        return await next(context);
+        if (result.IsValid)
+            return await next(context);
+
+        var errors = result.ToDictionary()
+            .ToDictionary(
+                kvp => string.Join('.', kvp.Key
+                    .Split('.')
+                    .Select(JsonNamingPolicy.SnakeCaseLower.ConvertName)),
+                kvp => kvp.Value);
+
+        return Results.ValidationProblem(
+            errors,
+            statusCode: StatusCodes.Status422UnprocessableEntity,
+            title: "Validation failed.");
     }
 }
