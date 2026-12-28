@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ApiKit.Testing/ApiKit.Testing.csproj" />
+    <Project Path="src/ApiKit/ApiKit.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ApiKit.UnitTests/ApiKit.UnitTests.csproj" />
+  </Folder>
+</Solution>
