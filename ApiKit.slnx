@@ -4,6 +4,7 @@
     <Project Path="src/ApiKit/ApiKit.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/ApiKit.IntegrationTests/ApiKit.IntegrationTests.csproj" />
     <Project Path="tests/ApiKit.UnitTests/ApiKit.UnitTests.csproj" />
   </Folder>
 </Solution>
