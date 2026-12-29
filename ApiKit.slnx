@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/ApiKit.Auth/ApiKit.Auth.csproj" />
     <Project Path="src/ApiKit.Testing/ApiKit.Testing.csproj" />
     <Project Path="src/ApiKit/ApiKit.csproj" />
   </Folder>

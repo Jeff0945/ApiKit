@@ -5,6 +5,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\ApiKit\ApiKit.csproj"/>
+        <ProjectReference Include="..\ApiKit.Auth\ApiKit.Auth.csproj"/>
     </ItemGroup>
 
     <PropertyGroup>
